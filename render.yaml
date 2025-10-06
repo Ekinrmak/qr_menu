@@ -1,0 +1,18 @@
+﻿services:
+  - type: web
+    name: qr-menu
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -b 0.0.0.0:$PORT app:app
+    autoDeploy: true
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/uploads
+      sizeGB: 1
+    envVars:
+      - key: UPLOAD_DIR
+        value: /opt/render/project/src/uploads
+      - key: FLASK_ENV
+        value: production
+

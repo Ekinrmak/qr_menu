@@ -1,0 +1,21 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>QR Kodunuz Hazır</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 12px; text-align: center; }
+      img { max-width: 280px; width: 100%; height: auto; }
+      a { word-break: break-all; color: #2b6cb0; }
+    </style>
+  </head>
+  <body>
+    <h2>QR Kodunuz Hazır</h2>
+    <p>Bu QR kodu yazdırabilir veya masalara koyabilirsiniz.</p>
+    <img src="{{ url_for('serve_qr', filename=qr_filename) }}" alt="QR Code" />
+    <p>Menü URL'niz:</p>
+    <p><a href="{{ menu_url }}" target="_blank" rel="noopener">{{ menu_url }}</a></p>
+  </body>
+</html>
+
